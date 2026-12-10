@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $t=(n_1,n_2,n_3)$ be a proper Gale–Robinson type of order $n=n_1+n_2+n_3$. Proper means that the three entries are pairwise distinct positive integers with $\\gcd(n_1,n_2,n_3)=1$. Over the rational function field $K=\\mathbb{Q}(\\alpha_1,\\alpha_2,\\alpha_3)$ in three independent indeterminates, put",
+      "id": "proper-types",
+      "lean_fragment": "structure BeluhovKernel.GRType where\n  n₁ : ℕ\n  n₂ : ℕ\n  n₃ : ℕ\n\ndef BeluhovKernel.order (t : BeluhovKernel.GRType) : ℕ :=\n  t.n₁ + t.n₂ + t.n₃\n\ndef BeluhovKernel.proper (t : BeluhovKernel.GRType) : Prop :=\n  0 < t.n₁ ∧ 0 < t.n₂ ∧ 0 < t.n₃ ∧\n  Nat.gcd t.n₁ (Nat.gcd t.n₂ t.n₃) = 1 ∧\n  t.n₁ ≠ t.n₂ ∧ t.n₁ ≠ t.n₃ ∧ t.n₂ ≠ t.n₃",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $t=(n_1,n_2,n_3)$ be a proper Gale–Robinson type of order $n=n_1+n_2+n_3$. Proper means that the three entries are pairwise distinct positive integers with $\\gcd(n_1,n_2,n_3)=1$. Over the rational function field $K=\\mathbb{Q}(\\alpha_1,\\alpha_2,\\alpha_3)$ in three independent indeterminates, put",
+      "id": "coefficient-field",
+      "lean_fragment": "abbrev BeluhovKernel.Parameters := MvPolynomial (Fin 3) ℚ\nabbrev BeluhovKernel.K := FractionRing BeluhovKernel.Parameters\n\nnoncomputable def BeluhovKernel.a : BeluhovKernel.K :=\n  algebraMap BeluhovKernel.Parameters BeluhovKernel.K (X 0)\n\nnoncomputable def BeluhovKernel.b : BeluhovKernel.K :=\n  algebraMap BeluhovKernel.Parameters BeluhovKernel.K (X 1)\n\nnoncomputable def BeluhovKernel.c : BeluhovKernel.K :=\n  algebraMap BeluhovKernel.Parameters BeluhovKernel.K (X 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nQ_t=\\alpha_1x_{n_1}x_{n_2+n_3}+\\alpha_2x_{n_2}x_{n_3+n_1}+\\alpha_3x_{n_3}x_{n_1+n_2}\n$$\nin $K[x_0,\\ldots,x_{n-1}]$. Let $\\Upsilon^{\\boxtimes}$ be the $K$-span of monomials $x_0^{d_0}\\cdots x_{n-1}^{d_{n-1}}$ with nonnegative exponents satisfying",
+      "id": "quadratic",
+      "lean_fragment": "noncomputable def BeluhovKernel.x (n i : ℕ) : MvPolynomial (Fin n) BeluhovKernel.K :=\n  if h : i < n then X ⟨i, h⟩ else 0\n\nnoncomputable def BeluhovKernel.quadratic (t : BeluhovKernel.GRType) :\n    MvPolynomial (Fin (BeluhovKernel.order t)) BeluhovKernel.K :=\n  C BeluhovKernel.a * BeluhovKernel.x (BeluhovKernel.order t) t.n₁ *\n      BeluhovKernel.x (BeluhovKernel.order t) (t.n₂ + t.n₃) +\n  C BeluhovKernel.b * BeluhovKernel.x (BeluhovKernel.order t) t.n₂ *\n      BeluhovKernel.x (BeluhovKernel.order t) (t.n₃ + t.n₁) +\n  C BeluhovKernel.c * BeluhovKernel.x (BeluhovKernel.order t) t.n₃ *\n      BeluhovKernel.x (BeluhovKernel.order t) (t.n₁ + t.n₂)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "in $K[x_0,\\ldots,x_{n-1}]$. Let $\\Upsilon^{\\boxtimes}$ be the $K$-span of monomials $x_0^{d_0}\\cdots x_{n-1}^{d_{n-1}}$ with nonnegative exponents satisfying\n$$\n\\sum_{i=0}^{n-1}d_i=n,\\qquad \\sum_{i=0}^{n-1}i\\,d_i=\\frac{n(n-1)}{2}.\n$$\nFor odd $n$, also require\n$$\n\\sum_{\\substack{0\\le i<n\\\\i\\text{ even}}} d_i=\\frac{n+1}{2},\\qquad\n\\sum_{\\substack{0\\le i<n\\\\i\\text{ odd}}} d_i=\\frac{n-1}{2}.\n$$\nThese are the monomial constraints from the paper’s parity-dependent gauge space $E$. Define $\\phi_t$ on $\\Upsilon^{\\boxtimes}$ by",
+      "id": "gauge-subspace",
+      "lean_fragment": "abbrev BeluhovKernel.Exp (n : ℕ) := Fin n → Fin (n + 1)\n\n/-- Degree, index weight, and odd-order parity weights from the gauge basis. -/\ndef BeluhovKernel.admissible {n : ℕ} (d : BeluhovKernel.Exp n) : Prop :=\n  (∑ i : Fin n, (d i).val) = n ∧\n  (∑ i : Fin n, i.val * (d i).val) = n * (n - 1) / 2 ∧\n  (n % 2 = 1 →\n    (∑ i : Fin n, if i.val % 2 = 0 then (d i).val else 0) = (n + 1) / 2 ∧\n    (∑ i : Fin n, if i.val % 2 = 1 then (d i).val else 0) = n / 2)\n\nnoncomputable def BeluhovKernel.upsilon (n : ℕ) :\n    Submodule BeluhovKernel.K (MvPolynomial (Fin n) BeluhovKernel.K) :=\n  Submodule.span BeluhovKernel.K\n    (Set.range fun d : {d : BeluhovKernel.Exp n // BeluhovKernel.admissible d} =>\n      monomial (Finsupp.equivFunOnFinite.symm (fun i => (d.val i).val)) (1 : BeluhovKernel.K))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "These are the monomial constraints from the paper’s parity-dependent gauge space $E$. Define $\\phi_t$ on $\\Upsilon^{\\boxtimes}$ by\n$$\n\\phi_t(\\Phi)=x_0^{n-2}Q_t\\Phi(x_0,\\ldots,x_{n-1})-\\Phi(x_0x_1,\\ldots,x_0x_{n-1},Q_t),\n$$\nand write $\\Omega_t^{\\boxtimes}=\\ker\\phi_t$. Is it true that for every proper type $t$ of order $n$,",
+      "id": "homogenized-map",
+      "lean_fragment": "noncomputable def BeluhovKernel.substitution (t : BeluhovKernel.GRType)\n    (i : Fin (BeluhovKernel.order t)) :\n    MvPolynomial (Fin (BeluhovKernel.order t)) BeluhovKernel.K :=\n  if h : i.val + 1 < BeluhovKernel.order t then\n    BeluhovKernel.x (BeluhovKernel.order t) 0 * X ⟨i.val + 1, h⟩\n  else BeluhovKernel.quadratic t\n\nnoncomputable def BeluhovKernel.phi (t : BeluhovKernel.GRType) :\n    MvPolynomial (Fin (BeluhovKernel.order t)) BeluhovKernel.K →ₗ[BeluhovKernel.K]\n      MvPolynomial (Fin (BeluhovKernel.order t)) BeluhovKernel.K :=\n  LinearMap.mulLeft BeluhovKernel.K\n      (BeluhovKernel.x (BeluhovKernel.order t) 0 ^ (BeluhovKernel.order t - 2) *\n        BeluhovKernel.quadratic t) -\n    (aeval (BeluhovKernel.substitution t)).toLinearMap",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and write $\\Omega_t^{\\boxtimes}=\\ker\\phi_t$. Is it true that for every proper type $t$ of order $n$,",
+      "id": "restricted-kernel",
+      "lean_fragment": "/-- The kernel of the homogenized map restricted to the gauge-weight subspace. -/\nnoncomputable def BeluhovKernel.omega (t : BeluhovKernel.GRType) :\n    Submodule BeluhovKernel.K (MvPolynomial (Fin (BeluhovKernel.order t)) BeluhovKernel.K) :=\n  BeluhovKernel.upsilon (BeluhovKernel.order t) ⊓ LinearMap.ker (BeluhovKernel.phi t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and write $\\Omega_t^{\\boxtimes}=\\ker\\phi_t$. Is it true that for every proper type $t$ of order $n$,\n$$\n\\dim_K\\Omega_t^{\\boxtimes}=\\left\\lfloor\\frac n2\\right\\rfloor?\n$$",
+      "id": "dimension-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ t : BeluhovKernel.GRType, BeluhovKernel.proper t →\n    Module.finrank BeluhovKernel.K (BeluhovKernel.omega t) = BeluhovKernel.order t / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-03760fe965f58fc14f63c5331b2691a6d0199e8a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target makes the generic coefficient field, the parity-dependent gauge weights and the restricted kernel explicit, and records the universal dimension equality as a proposition. The separate TrureTuring citation supplies its negation using a dimension lower bound of six where the conjecture predicts five.",
+      "credit": "Nikolai Beluhov proposed Conjecture 3 in Diamond Determinants and Somos Sequences, arXiv:2602.24239v2, §10, page 24, and reported checks through order 9. The pinned TrureTuring result gives the subsequent counterexample at the proper type (1, 3, 6).",
+      "motivation": "The numerator of a Gale–Robinson invariant of the form Φ divided by the product of the seed variables belongs to a finite-dimensional polynomial space. Beluhov asks whether the dimension of its parity-gauge restricted kernel is determined solely by the order.",
+      "statement": "Let $t=(n_1,n_2,n_3)$ be a proper Gale–Robinson type of order $n=n_1+n_2+n_3$. Proper means that the three entries are pairwise distinct positive integers with $\\gcd(n_1,n_2,n_3)=1$. Over the rational function field $K=\\mathbb{Q}(\\alpha_1,\\alpha_2,\\alpha_3)$ in three independent indeterminates, put\n$$\nQ_t=\\alpha_1x_{n_1}x_{n_2+n_3}+\\alpha_2x_{n_2}x_{n_3+n_1}+\\alpha_3x_{n_3}x_{n_1+n_2}\n$$\nin $K[x_0,\\ldots,x_{n-1}]$. Let $\\Upsilon^{\\boxtimes}$ be the $K$-span of monomials $x_0^{d_0}\\cdots x_{n-1}^{d_{n-1}}$ with nonnegative exponents satisfying\n$$\n\\sum_{i=0}^{n-1}d_i=n,\\qquad \\sum_{i=0}^{n-1}i\\,d_i=\\frac{n(n-1)}{2}.\n$$\nFor odd $n$, also require\n$$\n\\sum_{\\substack{0\\le i<n\\\\i\\text{ even}}} d_i=\\frac{n+1}{2},\\qquad\n\\sum_{\\substack{0\\le i<n\\\\i\\text{ odd}}} d_i=\\frac{n-1}{2}.\n$$\nThese are the monomial constraints from the paper’s parity-dependent gauge space $E$. Define $\\phi_t$ on $\\Upsilon^{\\boxtimes}$ by\n$$\n\\phi_t(\\Phi)=x_0^{n-2}Q_t\\Phi(x_0,\\ldots,x_{n-1})-\\Phi(x_0x_1,\\ldots,x_0x_{n-1},Q_t),\n$$\nand write $\\Omega_t^{\\boxtimes}=\\ker\\phi_t$. Is it true that for every proper type $t$ of order $n$,\n$$\n\\dim_K\\Omega_t^{\\boxtimes}=\\left\\lfloor\\frac n2\\right\\rfloor?\n$$",
+      "title": "Beluhov’s Conjecture 3 on the dimension of the Gale–Robinson invariant kernel"
+    },
+    "zh": {
+      "contribution": "Lean 目标明确给出独立系数的有理函数域、随阶数奇偶性变化的规范权重和受限核，并将维数等式登记为全称命题。随附的 TrureTuring 引用在阶为 10 的反例上给出维数至少为 6，而猜想值为 5。",
+      "credit": "Nikolai Beluhov 在《Diamond Determinants and Somos Sequences》arXiv:2602.24239v2 第 10 节第 24 页提出猜想 3，并报告了至 9 阶的核验。TrureTuring 在固定提交中给出适当类型 (1, 3, 6) 的反例。",
+      "motivation": "若一个 Gale–Robinson 不变量写成多项式分子除以种子变量之积，其分子可由有限维线性空间中的受限核刻画。Beluhov 的猜想 3 询问，这个核的维数能否只由阶数决定。",
+      "statement": "设 $t=(n_1,n_2,n_3)$ 为适当的 Gale–Robinson 类型，阶为 $n=n_1+n_2+n_3$。适当指三项均为正整数、两两不同，且 $\\gcd(n_1,n_2,n_3)=1$。取三个代数独立的未定元 $\\alpha_1,\\alpha_2,\\alpha_3$，令 $K=\\mathbb{Q}(\\alpha_1,\\alpha_2,\\alpha_3)$。在多项式环 $K[x_0,\\ldots,x_{n-1}]$ 中令\n$$\nQ_t=\\alpha_1x_{n_1}x_{n_2+n_3}+\\alpha_2x_{n_2}x_{n_3+n_1}+\\alpha_3x_{n_3}x_{n_1+n_2}.\n$$\n令 $\\Upsilon^{\\boxtimes}$ 为满足下列条件的单项式 $x_0^{d_0}\\cdots x_{n-1}^{d_{n-1}}$ 在 $K$ 上张成的子空间，其中指数均为非负整数。\n$$\n\\sum_{i=0}^{n-1}d_i=n,\\qquad \\sum_{i=0}^{n-1}i\\,d_i=\\frac{n(n-1)}{2}.\n$$\n当 $n$ 为奇数时，还要求\n$$\n\\sum_{\\substack{0\\le i<n\\\\i\\text{ 为偶数}}} d_i=\\frac{n+1}{2},\\qquad\n\\sum_{\\substack{0\\le i<n\\\\i\\text{ 为奇数}}} d_i=\\frac{n-1}{2}.\n$$\n这些单项式条件来自原文中仅依赖于 $n$ 的奇偶性的规范变换空间 $E$。在 $\\Upsilon^{\\boxtimes}$ 上定义\n$$\n\\phi_t(\\Phi)=x_0^{n-2}Q_t\\Phi(x_0,\\ldots,x_{n-1})-\\Phi(x_0x_1,\\ldots,x_0x_{n-1},Q_t),\n$$\n并记 $\\Omega_t^{\\boxtimes}=\\ker\\phi_t$。对于每个阶为 $n$ 的适当类型 $t$，是否都有\n$$\n\\dim_K\\Omega_t^{\\boxtimes}=\\left\\lfloor\\frac n2\\right\\rfloor?\n$$",
+      "title": "Beluhov 关于 Gale–Robinson 不变量核维数的猜想 3"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-053546-82C5-beluhov-2026-conjecture-3-invariant-kernel-dimension",
+  "review_scope": {
+    "boundary_cases": "Every proper type has order at least six. This gives valid seed indices in the quadratic and a nonnegative n minus two in the homogenized map. For odd n, natural n / 2 equals (n minus one) / 2. The odd parity constraints are conditional.",
+    "correspondence": {
+      "conclusion": "The K-dimension of the kernel of the homogenized map on the gauge-weight subspace equals the natural quotient of the order by two. The original equality is the positive Lean target.",
+      "correspondence": "The frozen target represents the coefficient field by a fraction ring, gives the gauges as explicit monomial weights and defines the restricted kernel as the intersection with the ambient linear-map kernel.",
+      "definitions": "The recurrence and proper type are on pp. 23–24. The field and gauge basis come from §2, p. 5, with three recurrence parameters. The map, monomial condition and restricted kernel come from §5, pp. 10–11.",
+      "hypotheses": "The three entries are positive natural numbers, pairwise distinct and coprime in aggregate. The polynomial coefficients lie in a rational function field in three algebraically independent indeterminates.",
+      "reviewer": "site-review-6unZUngEcFbpUV2a0FIKTJcojO6ikA3iZXF5Hyo09KY",
+      "scope": "The gauge space is the parity-dependent space specified in the paragraph before Conjecture 3. The dimension includes the trivial invariant. Conjecture 4 and the higher-order rank questions have their own source coordinates.",
+      "source_statement": "ArXiv:2602.24239v2, §10, p. 24, Conjecture 3 and the immediately preceding parity-gauge paragraph. The statement quantifies over every proper Gale–Robinson type of the given order and predicts the floor of half the order."
+    },
+    "dependencies": "The paper's §2 parity basis and §5 invariance criterion supply the definitions referred to in §10. The target uses Mathlib polynomial, fraction-ring and linear algebra definitions. The separately pinned TrureTuring theorem supplies the disproof.",
+    "domains": "Types are ordered triples of natural numbers under properness, and seed variables are indexed by Fin n from zero. Exponents are natural numbers and are bounded above by degree n. All linear spaces and dimensions here are over the rational function field K.",
+    "nonvacuity": "The proper types (1, 2, 3) and (1, 2, 4) exhibit both order parities. The product of all seeds gives a kernel element, and the finite set of degree-n exponent tuples gives a finite-dimensional restricted kernel.",
+    "preparer": "site-publication-03760fe965f58fc14f63c5331b2691a6d0199e8a",
+    "reviewer": "site-review-6unZUngEcFbpUV2a0FIKTJcojO6ikA3iZXF5Hyo09KY",
+    "source_sha256": "9988ff9fe52c01aea98d835f8023f7f1be122a3ba2dc148b34e40150788e35a2",
+    "target_digest": "7c3885a54b7a5bd758a9be3bca47817752cb90f6717f257e56000a77d727f53a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nikolai Beluhov"
+    ],
+    "locator": "arXiv:2602.24239v2, §10, Conjecture 3 and the preceding paragraph, printed and PDF p. 24.",
+    "path": "README.md",
+    "prior_credit": "Beluhov reports verification for the proper types through order 9. TrureTuring contributors refute the general conjecture using six independent elements in the parity-gauge restricted kernel for the proper type (1,3,6), of order 10. The conjecture predicts dimension 5 for this type.",
+    "revision": "03760fe965f58fc14f63c5331b2691a6d0199e8a",
+    "sha256": "9988ff9fe52c01aea98d835f8023f7f1be122a3ba2dc148b34e40150788e35a2"
+  },
+  "source_digest": "9988ff9fe52c01aea98d835f8023f7f1be122a3ba2dc148b34e40150788e35a2",
+  "sources": {
+    "README.md": {
+      "sha256": "9988ff9fe52c01aea98d835f8023f7f1be122a3ba2dc148b34e40150788e35a2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.MvPolynomial.CommRing\nimport Mathlib.RingTheory.Localization.FractionRing\nimport Mathlib.LinearAlgebra.FiniteDimensional.Basic\n\nopen MvPolynomial\nopen scoped BigOperators\n\nabbrev BeluhovKernel.Parameters := MvPolynomial (Fin 3) ℚ\nabbrev BeluhovKernel.K := FractionRing BeluhovKernel.Parameters\n\nnoncomputable def BeluhovKernel.a : BeluhovKernel.K :=\n  algebraMap BeluhovKernel.Parameters BeluhovKernel.K (X 0)\n\nnoncomputable def BeluhovKernel.b : BeluhovKernel.K :=\n  algebraMap BeluhovKernel.Parameters BeluhovKernel.K (X 1)\n\nnoncomputable def BeluhovKernel.c : BeluhovKernel.K :=\n  algebraMap BeluhovKernel.Parameters BeluhovKernel.K (X 2)\n\nstructure BeluhovKernel.GRType where\n  n₁ : ℕ\n  n₂ : ℕ\n  n₃ : ℕ\n\ndef BeluhovKernel.order (t : BeluhovKernel.GRType) : ℕ :=\n  t.n₁ + t.n₂ + t.n₃\n\ndef BeluhovKernel.proper (t : BeluhovKernel.GRType) : Prop :=\n  0 < t.n₁ ∧ 0 < t.n₂ ∧ 0 < t.n₃ ∧\n  Nat.gcd t.n₁ (Nat.gcd t.n₂ t.n₃) = 1 ∧\n  t.n₁ ≠ t.n₂ ∧ t.n₁ ≠ t.n₃ ∧ t.n₂ ≠ t.n₃\n\nabbrev BeluhovKernel.Exp (n : ℕ) := Fin n → Fin (n + 1)\n\n/-- Degree, index weight, and odd-order parity weights from the gauge basis. -/\ndef BeluhovKernel.admissible {n : ℕ} (d : BeluhovKernel.Exp n) : Prop :=\n  (∑ i : Fin n, (d i).val) = n ∧\n  (∑ i : Fin n, i.val * (d i).val) = n * (n - 1) / 2 ∧\n  (n % 2 = 1 →\n    (∑ i : Fin n, if i.val % 2 = 0 then (d i).val else 0) = (n + 1) / 2 ∧\n    (∑ i : Fin n, if i.val % 2 = 1 then (d i).val else 0) = n / 2)\n\nnoncomputable def BeluhovKernel.upsilon (n : ℕ) :\n    Submodule BeluhovKernel.K (MvPolynomial (Fin n) BeluhovKernel.K) :=\n  Submodule.span BeluhovKernel.K\n    (Set.range fun d : {d : BeluhovKernel.Exp n // BeluhovKernel.admissible d} =>\n      monomial (Finsupp.equivFunOnFinite.symm (fun i => (d.val i).val)) (1 : BeluhovKernel.K))\n\nnoncomputable def BeluhovKernel.x (n i : ℕ) : MvPolynomial (Fin n) BeluhovKernel.K :=\n  if h : i < n then X ⟨i, h⟩ else 0\n\nnoncomputable def BeluhovKernel.quadratic (t : BeluhovKernel.GRType) :\n    MvPolynomial (Fin (BeluhovKernel.order t)) BeluhovKernel.K :=\n  C BeluhovKernel.a * BeluhovKernel.x (BeluhovKernel.order t) t.n₁ *\n      BeluhovKernel.x (BeluhovKernel.order t) (t.n₂ + t.n₃) +\n  C BeluhovKernel.b * BeluhovKernel.x (BeluhovKernel.order t) t.n₂ *\n      BeluhovKernel.x (BeluhovKernel.order t) (t.n₃ + t.n₁) +\n  C BeluhovKernel.c * BeluhovKernel.x (BeluhovKernel.order t) t.n₃ *\n      BeluhovKernel.x (BeluhovKernel.order t) (t.n₁ + t.n₂)\n\nnoncomputable def BeluhovKernel.substitution (t : BeluhovKernel.GRType)\n    (i : Fin (BeluhovKernel.order t)) :\n    MvPolynomial (Fin (BeluhovKernel.order t)) BeluhovKernel.K :=\n  if h : i.val + 1 < BeluhovKernel.order t then\n    BeluhovKernel.x (BeluhovKernel.order t) 0 * X ⟨i.val + 1, h⟩\n  else BeluhovKernel.quadratic t\n\nnoncomputable def BeluhovKernel.phi (t : BeluhovKernel.GRType) :\n    MvPolynomial (Fin (BeluhovKernel.order t)) BeluhovKernel.K →ₗ[BeluhovKernel.K]\n      MvPolynomial (Fin (BeluhovKernel.order t)) BeluhovKernel.K :=\n  LinearMap.mulLeft BeluhovKernel.K\n      (BeluhovKernel.x (BeluhovKernel.order t) 0 ^ (BeluhovKernel.order t - 2) *\n        BeluhovKernel.quadratic t) -\n    (aeval (BeluhovKernel.substitution t)).toLinearMap\n\n/-- The kernel of the homogenized map restricted to the gauge-weight subspace. -/\nnoncomputable def BeluhovKernel.omega (t : BeluhovKernel.GRType) :\n    Submodule BeluhovKernel.K (MvPolynomial (Fin (BeluhovKernel.order t)) BeluhovKernel.K) :=\n  BeluhovKernel.upsilon (BeluhovKernel.order t) ⊓ LinearMap.ker (BeluhovKernel.phi t)\n\n/-- Beluhov, arXiv:2602.24239v2, Conjecture 3, p. 24. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : BeluhovKernel.GRType, BeluhovKernel.proper t →\n    Module.finrank BeluhovKernel.K (BeluhovKernel.omega t) = BeluhovKernel.order t / 2\n",
+    "state": "preparing",
+    "target_digest": "7c3885a54b7a5bd758a9be3bca47817752cb90f6717f257e56000a77d727f53a"
+  },
+  "target_id": "proposition"
+}

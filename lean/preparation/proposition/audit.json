@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The minimum order is six. A common factor of two entries is permitted when the gcd of the three entries is one.",
+      "clause": "proper-types",
+      "conclusion": "After properness, the target requires the dimension equality at this triple's own order.",
+      "definitions": "The structure stores three natural entries. The nested gcd is the gcd of the whole triple by associativity and symmetry.",
+      "dependencies": "The natural-number structure and gcd express the definitions in §10, pp. 23–24.",
+      "hypotheses": "Positive entries, joint gcd one and all three pairwise inequalities give precisely the paper's proper types.",
+      "nonvacuity": "The triples (1, 2, 3) and (1, 2, 4) satisfy properness and give even and odd orders respectively.",
+      "quantifiers": "The outer quantifier ranges over every ordered triple that satisfies properness, with its order given by the sum of its entries.",
+      "scope_and_credit": "Beluhov's definition sets the scope for Conjecture 3. The primitive-type rank conjectures use their own source hypotheses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integral-polynomial fraction field is the same field since rational coefficients can be cleared from each fraction.",
+      "clause": "coefficient-field",
+      "conclusion": "The span, linear map and dimension in the claim all use this field as their scalar field.",
+      "definitions": "The fraction ring of the rational polynomial ring in three variables is the paper's rational function field on the three Gale–Robinson coefficients.",
+      "dependencies": "The frozen target uses MvPolynomial, FractionRing and algebraMap for the field and its generators.",
+      "hypotheses": "The images of the three coordinate indeterminates under the fraction-ring embedding are algebraically independent.",
+      "nonvacuity": "The fraction field is nontrivial and each formal coefficient is a nonzero element of it.",
+      "quantifiers": "The coefficient field uses three formal generators for each type, as required by the generic recurrence construction.",
+      "scope_and_credit": "Beluhov's generic construction keeps formal coefficient indeterminates. Numeric substitutions in the experiments are supporting computations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If an entry equals the sum of the other two, its product is a square, which both formulas admit.",
+      "clause": "quadratic",
+      "conclusion": "The resulting quadratic is used in the multiplier and in the final slot of the homogenized substitution.",
+      "definitions": "The three terms carry coefficients α₁, α₂, α₃ and index pairs (n₁,n₂+n₃), (n₂,n₃+n₁), (n₃,n₁+n₂).",
+      "dependencies": "The recurrence on p. 23 determines the polynomial. The target uses the generators of the field and Fin n seed variables.",
+      "hypotheses": "Positivity of the triple ensures that all six indices are strictly between zero and the order.",
+      "nonvacuity": "For (1, 2, 3) the final summand is the formal coefficient α₃ times x₃ squared.",
+      "quantifiers": "The recurrence is taken at the seed window for each proper triple and places three complementary-index products in the seed polynomial.",
+      "scope_and_credit": "This is the three-term Gale–Robinson specialization in Beluhov's §10 with its coefficient coordinates retained.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The even branch keeps degree and index weight. In the odd branch n / 2 equals (n − 1)/2, and both parity totals sum to n.",
+      "clause": "gauge-subspace",
+      "conclusion": "The K-span of these monomials is precisely Υ⊠, since the gauge acts diagonally on monomials.",
+      "definitions": "The constant and index gauges give the degree and index weight. At odd order, the parity gauges specify the even and odd exponent totals.",
+      "dependencies": "The basis on p. 5 and the condition on p. 11 determine the numerical weights. Finite tuples give a finite monomial span.",
+      "hypotheses": "Exponents are nonnegative integers. Degree n bounds each by n and justifies using Fin (n + 1).",
+      "nonvacuity": "The all-ones exponent vector meets all applicable constraints and yields the product of seed variables.",
+      "quantifiers": "The weight equality holds for each monomial against each integer gauge, so checking the displayed integral basis suffices.",
+      "scope_and_credit": "The paragraph on p. 24 directs the reader to the gauge space determined by parity. The frozen target uses that scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The test i + 1 < n covers the first n−1 input variables. Its final case supplies exactly Q.",
+      "clause": "homogenized-map",
+      "conclusion": "The target constructs this linear map on the polynomial ring, whose values restrict to the paper's domain Υ⊠.",
+      "definitions": "The first term multiplies by x₀ to the power n minus two times Q. The second evaluates at the n−1 products x₀xⱼ followed by Q.",
+      "dependencies": "Section 5 gives the multiplier and subtraction order. LinearMap.mulLeft and aeval give the two linear maps in the target.",
+      "hypotheses": "The homogeneous degree condition is the one used by the paper to clear the seed denominator in its invariance equation.",
+      "nonvacuity": "The product monomial has the same image under both terms, giving zero after subtraction.",
+      "quantifiers": "The expression assigns one image to every polynomial in Υ⊠ for each fixed proper recurrence type.",
+      "scope_and_credit": "The map is Beluhov's homogenized invariance operator with the recurrence from §10 inserted.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial invariant contributes one dimension through the product monomial, as the paper states on p. 11.",
+      "clause": "restricted-kernel",
+      "conclusion": "The target's omega denotes Ω⊠ for each type and is a subspace of the finite monomial span.",
+      "definitions": "The meet of the gauge subspace and the ambient kernel represents the kernel of the map restricted to the gauge subspace.",
+      "dependencies": "The meet acts on the same module as upsilon and phi. The finite monomial span supplies finite dimensionality.",
+      "hypotheses": "The polynomial lies in Υ⊠ and all linear operations use K, giving the same domain and scalars as the paper.",
+      "nonvacuity": "The product monomial belongs to both subspaces, so their intersection has a nonzero element.",
+      "quantifiers": "A member of the restricted kernel is a gauge-admissible polynomial whose image under the map is zero.",
+      "scope_and_credit": "The kernel is the invariant numerator space defined by Beluhov. Its dimension is the subject of Conjecture 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order-10 instance (1, 3, 6) has conjectured dimension five. The pinned proof gives a lower bound of six.",
+      "clause": "dimension-equality",
+      "conclusion": "The proof obligation is the positive equality with floor of half the order. The upstream declaration proves its negation.",
+      "definitions": "Module.finrank gives the dimension of the finite-dimensional restricted kernel over K. Natural division gives the floor.",
+      "dependencies": "The p. 24 statement uses the preceding gauge scope. Target.lean states the equality, and Solution.lean cites the fixed upstream theorem.",
+      "hypotheses": "Properness is the antecedent of the equality, with all definitions evaluated at the same input triple.",
+      "nonvacuity": "The proper-type witness and the finite-dimensional nonzero kernel give a concrete instance of the universal assertion.",
+      "quantifiers": "The dimension equality is asserted for every proper type, including both order parities and every allowable order.",
+      "scope_and_credit": "Beluhov proposed the equality and reports its lower-order checks. TrureTuring supplies the independent full refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e1eca8886b000c9cfd470ec3c4d695024428064f839db61910160eda3d3fd1eb",
+  "repository": "lean4human/L4H-20261210-053546-82C5-beluhov-2026-conjecture-3-invariant-kernel-dimension",
+  "reviewer_operation": "site-review-6unZUngEcFbpUV2a0FIKTJcojO6ikA3iZXF5Hyo09KY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Lean target cover the entire universal equality on page 24. Pages 23–24 give all three type conditions and the three-term recurrence. Page 5 identifies the generic field and parity gauge basis, and pages 10–11 identify the degree, monomial weight equations, homogenized operator, and kernel restricted to the gauge-weight subspace. Both order parities are covered, the dimension includes the product monomial, and the right-hand side is the floor of half the order. Beluhov's checks through order nine and the pinned TrureTuring refutation carry separate attribution.",
+  "source_digest": "9988ff9fe52c01aea98d835f8023f7f1be122a3ba2dc148b34e40150788e35a2",
+  "target_id": "proposition"
+}
