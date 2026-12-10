@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-053546-82C5-beluhov-2026-conjecture-3-invariant-kernel-dimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $t=(n_1,n_2,n_3)$ be a proper Gale–Robinson type of order $n=n_1+n_2+n_3$. Proper means that the three entries are pairwise distinct positive integers with $\\gcd(n_1,n_2,n_3)=1$. Over the rational function field $K=\\mathbb{Q}(\\alpha_1,\\alpha_2,\\alpha_3)$ in three independent indeterminates, put\n$$\nQ_t=\\alpha_1x_{n_1}x_{n_2+n_3}+\\alpha_2x_{n_2}x_{n_3+n_1}+\\alpha_3x_{n_3}x_{n_1+n_2}\n$$\nin $K[x_0,\\ldots,x_{n-1}]$. Let $\\Upsilon^{\\boxtimes}$ be the $K$-span of monomials $x_0^{d_0}\\cdots x_{n-1}^{d_{n-1}}$ with nonnegative exponents satisfying\n$$\n\\sum_{i=0}^{n-1}d_i=n,\\qquad \\sum_{i=0}^{n-1}i\\,d_i=\\frac{n(n-1)}{2}.\n$$\nFor odd $n$, also require\n$$\n\\sum_{\\substack{0\\le i<n\\\\i\\text{ even}}} d_i=\\frac{n+1}{2},\\qquad\n\\sum_{\\substack{0\\le i<n\\\\i\\text{ odd}}} d_i=\\frac{n-1}{2}.\n$$\nThese are the monomial constraints from the paper’s parity-dependent gauge space $E$. Define $\\phi_t$ on $\\Upsilon^{\\boxtimes}$ by\n$$\n\\phi_t(\\Phi)=x_0^{n-2}Q_t\\Phi(x_0,\\ldots,x_{n-1})-\\Phi(x_0x_1,\\ldots,x_0x_{n-1},Q_t),\n$$\nand write $\\Omega_t^{\\boxtimes}=\\ker\\phi_t$. Is it true that for every proper type $t$ of order $n$,\n$$\n\\dim_K\\Omega_t^{\\boxtimes}=\\left\\lfloor\\frac n2\\right\\rfloor?\n$$",
+          "title": "Beluhov’s Conjecture 3 on the dimension of the Gale–Robinson invariant kernel",
+          "value": "The conjecture asks whether the order determines the dimension of the gauge-restricted space of polynomial numerators that yield Gale–Robinson invariants after division by the product of the seed variables."
+        },
+        "zh": {
+          "statement": "设 $t=(n_1,n_2,n_3)$ 为适当的 Gale–Robinson 类型，阶为 $n=n_1+n_2+n_3$。适当指三项均为正整数、两两不同，且 $\\gcd(n_1,n_2,n_3)=1$。取三个代数独立的未定元 $\\alpha_1,\\alpha_2,\\alpha_3$，令 $K=\\mathbb{Q}(\\alpha_1,\\alpha_2,\\alpha_3)$。在多项式环 $K[x_0,\\ldots,x_{n-1}]$ 中令\n$$\nQ_t=\\alpha_1x_{n_1}x_{n_2+n_3}+\\alpha_2x_{n_2}x_{n_3+n_1}+\\alpha_3x_{n_3}x_{n_1+n_2}.\n$$\n令 $\\Upsilon^{\\boxtimes}$ 为满足下列条件的单项式 $x_0^{d_0}\\cdots x_{n-1}^{d_{n-1}}$ 在 $K$ 上张成的子空间，其中指数均为非负整数。\n$$\n\\sum_{i=0}^{n-1}d_i=n,\\qquad \\sum_{i=0}^{n-1}i\\,d_i=\\frac{n(n-1)}{2}.\n$$\n当 $n$ 为奇数时，还要求\n$$\n\\sum_{\\substack{0\\le i<n\\\\i\\text{ 为偶数}}} d_i=\\frac{n+1}{2},\\qquad\n\\sum_{\\substack{0\\le i<n\\\\i\\text{ 为奇数}}} d_i=\\frac{n-1}{2}.\n$$\n这些单项式条件来自原文中仅依赖于 $n$ 的奇偶性的规范变换空间 $E$。在 $\\Upsilon^{\\boxtimes}$ 上定义\n$$\n\\phi_t(\\Phi)=x_0^{n-2}Q_t\\Phi(x_0,\\ldots,x_{n-1})-\\Phi(x_0x_1,\\ldots,x_0x_{n-1},Q_t),\n$$\n并记 $\\Omega_t^{\\boxtimes}=\\ker\\phi_t$。对于每个阶为 $n$ 的适当类型 $t$，是否都有\n$$\n\\dim_K\\Omega_t^{\\boxtimes}=\\left\\lfloor\\frac n2\\right\\rfloor?\n$$",
+          "title": "Beluhov 关于 Gale–Robinson 不变量核维数的猜想 3",
+          "value": "该猜想考察阶数能否决定这样一个受规范变换约束的多项式分子空间的维数，其中每个分子除以种子变量的乘积后得到 Gale–Robinson 不变量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nikolai Beluhov"
+        ],
+        "locator": "arXiv:2602.24239v2, §10, Conjecture 3 and the preceding paragraph, printed and PDF p. 24.",
+        "path": "README.md",
+        "prior_credit": "Beluhov reports verification for the proper types through order 9. TrureTuring contributors refute the general conjecture using six independent elements in the parity-gauge restricted kernel for the proper type (1,3,6), of order 10. The conjecture predicts dimension 5 for this type.",
+        "revision": "03760fe965f58fc14f63c5331b2691a6d0199e8a",
+        "sha256": "9988ff9fe52c01aea98d835f8023f7f1be122a3ba2dc148b34e40150788e35a2"
+      },
+      "state": "preparing",
+      "target_digest": "7c3885a54b7a5bd758a9be3bca47817752cb90f6717f257e56000a77d727f53a"
+    }
+  }
 }
