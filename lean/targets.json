@@ -24,6 +24,30 @@
           "value": "该猜想考察阶数能否决定这样一个受规范变换约束的多项式分子空间的维数，其中每个分子除以种子变量的乘积后得到 Gale–Robinson 不变量。"
         }
       },
+      "review": {
+        "boundary_cases": "Every proper type has order at least six. This gives valid seed indices in the quadratic and a nonnegative n minus two in the homogenized map. For odd n, natural n / 2 equals (n minus one) / 2. The odd parity constraints are conditional.",
+        "correspondence": {
+          "conclusion": "The K-dimension of the kernel of the homogenized map on the gauge-weight subspace equals the natural quotient of the order by two. The original equality is the positive Lean target.",
+          "correspondence": "The frozen target represents the coefficient field by a fraction ring, gives the gauges as explicit monomial weights and defines the restricted kernel as the intersection with the ambient linear-map kernel.",
+          "definitions": "The recurrence and proper type are on pp. 23–24. The field and gauge basis come from §2, p. 5, with three recurrence parameters. The map, monomial condition and restricted kernel come from §5, pp. 10–11.",
+          "hypotheses": "The three entries are positive natural numbers, pairwise distinct and coprime in aggregate. The polynomial coefficients lie in a rational function field in three algebraically independent indeterminates.",
+          "reviewer": "site-review-6unZUngEcFbpUV2a0FIKTJcojO6ikA3iZXF5Hyo09KY",
+          "scope": "The gauge space is the parity-dependent space specified in the paragraph before Conjecture 3. The dimension includes the trivial invariant. Conjecture 4 and the higher-order rank questions have their own source coordinates.",
+          "source_statement": "ArXiv:2602.24239v2, §10, p. 24, Conjecture 3 and the immediately preceding parity-gauge paragraph. The statement quantifies over every proper Gale–Robinson type of the given order and predicts the floor of half the order."
+        },
+        "dependencies": "The paper's §2 parity basis and §5 invariance criterion supply the definitions referred to in §10. The target uses Mathlib polynomial, fraction-ring and linear algebra definitions. The separately pinned TrureTuring theorem supplies the disproof.",
+        "domains": "Types are ordered triples of natural numbers under properness, and seed variables are indexed by Fin n from zero. Exponents are natural numbers and are bounded above by degree n. All linear spaces and dimensions here are over the rational function field K.",
+        "evidence": {
+          "audit_sha256": "1e51ef0d40d8a1c29dceb36e27b0fcb7b6304e636c3efa0df582a5b1b72de884",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e1eca8886b000c9cfd470ec3c4d695024428064f839db61910160eda3d3fd1eb"
+        },
+        "nonvacuity": "The proper types (1, 2, 3) and (1, 2, 4) exhibit both order parities. The product of all seeds gives a kernel element, and the finite set of degree-n exponent tuples gives a finite-dimensional restricted kernel.",
+        "preparer": "site-publication-03760fe965f58fc14f63c5331b2691a6d0199e8a",
+        "reviewer": "site-review-6unZUngEcFbpUV2a0FIKTJcojO6ikA3iZXF5Hyo09KY",
+        "source_sha256": "9988ff9fe52c01aea98d835f8023f7f1be122a3ba2dc148b34e40150788e35a2",
+        "target_digest": "7c3885a54b7a5bd758a9be3bca47817752cb90f6717f257e56000a77d727f53a"
+      },
       "source": {
         "authors": [
           "Nikolai Beluhov"
@@ -34,7 +58,7 @@
         "revision": "03760fe965f58fc14f63c5331b2691a6d0199e8a",
         "sha256": "9988ff9fe52c01aea98d835f8023f7f1be122a3ba2dc148b34e40150788e35a2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7c3885a54b7a5bd758a9be3bca47817752cb90f6717f257e56000a77d727f53a"
     }
   }
